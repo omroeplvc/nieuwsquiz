@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuwsquiz 2026 | Omroep Land van Cuijk</title>
+<meta name="description" content="Hoe goed heb jij het nieuws uit het Land van Cuijk gevolgd? Doe mee met de Nieuwsquiz van Omroep Land van Cuijk.">
+<meta property="og:title" content="Nieuwsquiz 2026 | Omroep Land van Cuijk">
+<meta property="og:description" content="Twaalf vragen over het nieuws uit het Land van Cuijk, één voor elke maand. Doe mee en maak kans op een prijs.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Huisstijl OLVC zoals op omroeplvc.nl: donker, Montserrat-koppen in limoen, Inter voor lopende tekst */
+:root{color-scheme:dark;--bg:#141414;--panel:#1f1f1f;--line:#333;--line2:#4f4f4f;--ink:#fff;--soft:#bdbdbd;--lime:#c8d300;--green:#359138;--green2:#65b32e;--dark:#002a02;--red:#ff5a4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Inter,Helvetica,Arial,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,legend,.num,.score,.go,.mnd{font-family:Montserrat,Helvetica,Arial,sans-serif}
+a{color:var(--lime);text-underline-offset:3px}
+.col{max-width:650px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1110px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.top img{height:40px;width:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;text-decoration:none;min-height:40px}
+.pill:hover{background:var(--line2)}
+.head{padding-top:40px}
+h1{color:var(--lime);font-weight:700;font-size:clamp(30px,6vw,40px);line-height:1.2;margin:0 0 16px}
+.intro{font-size:18px;margin:0 0 20px}
+.meta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0}
+.meta svg{flex:none;fill:var(--soft)}
+</style>
+<header class="top">
+  <a href="https://www.omroeplvc.nl" aria-label="Naar omroeplvc.nl"><img src="https://www.omroeplvc.nl/logos/LAND_VAN_CUIJK-dark.svg" alt="Omroep Land van Cuijk" width="118" height="40"></a>
+  <a class="pill" href="https://www.omroeplvc.nl">Naar omroeplvc.nl</a>
+</header>
+<div class="col head">
+  <h1 id="titel">Nieuwsquiz 2026</h1>
+  <p class="intro" id="intro">Hoe goed heb jij het nieuws uit het Land van Cuijk gevolgd?</p>
+  <p class="meta"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8.9 3.5H7.1v5.1l4.1 2.5.9-1.5-3.2-1.9z"/></svg><span id="rules">&nbsp;</span></p>
+</div>
+
+<style>
+#quiz{margin-top:8px}
+.loading{color:var(--soft);padding:40px 0}
+.q{border:0;margin:0;padding:44px 0 0;min-inline-size:0}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:40px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;flex:none}
+.mnd{color:var(--lime);font-weight:700;font-size:15px}
+.grade{width:36px;height:36px;margin-left:auto}
+.grade svg{overflow:visible}
+legend{padding:0;float:left;width:100%;font-weight:700;font-size:21px;line-height:1.35;margin-bottom:16px}
+legend+*{clear:both}
+figure{margin:0 0 16px}
+figure img,.vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--panel)}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.vid{position:relative;border:0;padding:0;cursor:pointer;overflow:hidden;color:#fff}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid video{width:100%;height:100%;display:block;background:#000}
+.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;font:600 15px Inter,sans-serif;text-shadow:0 1px 3px #000a}
+.dot{width:48px;height:48px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
+.dot svg{fill:var(--dark)}
+.aud{display:flex;align-items:center;gap:14px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 10px 10px;font:600 16px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:68px;text-align:left}
+.aud .bar{flex:1;height:3px;background:var(--line2);border-radius:2px;position:relative;overflow:hidden}
+.aud .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--lime)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-height:52px;cursor:pointer;transition:border-color .15s,background-color .4s}
+.opt:hover{border-color:var(--line2)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.ltr{color:var(--soft);font-family:Montserrat,sans-serif;font-weight:700;width:1em;flex:none}
+.txt{position:relative;display:inline-block;padding:0 2px}
+.opt:has(input:checked){border-color:var(--lime)}
+.opt:has(input:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
+.txt svg{position:absolute;left:-14px;top:-11px;overflow:visible;pointer-events:none}
+.txt path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.loop{stroke:var(--lime);stroke-width:2.2}
+.opt input:checked ~ .txt{font-weight:600}
+.opt.good{background:var(--green);border-color:var(--green)}
+.opt.good .ltr{color:#fff}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--red)}
+.why{font-size:15px;color:var(--soft);margin:14px 0 0;opacity:0;transition:opacity .4s}
+.why.on{opacity:1}
+.done .opt{cursor:default}.done .opt:hover{border-color:var(--line)}
+.closed{font-weight:600;font-size:18px;margin:32px 0 0;color:var(--lime)}
+</style>
+<form id="form" novalidate>
+<div class="col" id="quiz"><p class="loading">De vragen worden geladen.</p></div>
+
+<style>
+#send{margin-top:56px}
+.panel{background:var(--panel);border-radius:12px;padding:28px 24px}
+h2{color:var(--lime);font-weight:700;font-size:28px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--soft);font-size:15px;margin:0 0 22px}
+.f{display:grid;gap:6px;margin-bottom:18px}
+.f label{font-weight:600;font-size:15px}
+.f small{color:var(--soft);font-size:14px}
+input[type=text],input[type=email],input[type=number]{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:6px 0 22px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lime);flex:none}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--red);font-size:14px;margin:0 0 12px}
+.err:empty{display:none}
+.err a{color:var(--red)}
+.go{font-weight:700;font-size:16px;background:var(--lime);color:var(--dark);border:0;border-radius:999px;padding:14px 28px;min-height:52px;cursor:pointer}
+.go:hover{background:#d6e01f}
+.go:disabled{opacity:.6;cursor:wait}
+</style>
+<section class="col" id="send">
+ <div class="panel">
+  <h2>Insturen</h2>
+  <p class="sub">Vul je gegevens in en stuur je antwoorden op. Daarna zie je meteen wat je goed had.</p>
+  <div class="f"><label for="naam">Naam</label><input type="text" id="naam" autocomplete="name" required></div>
+  <div class="f"><label for="mail">E-mailadres</label><input type="email" id="mail" autocomplete="email" required><small>Alleen om je te laten weten dat je gewonnen hebt.</small></div>
+  <div class="f"><label for="plaats">Woonplaats</label><input type="text" id="plaats" autocomplete="address-level2"></div>
+  <div class="f"><label for="schift" id="schiftlabel">Schiftingsvraag</label><input type="number" id="schift" inputmode="numeric" min="0"><small>Telt alleen mee als meerdere inzenders evenveel goed hebben.</small></div>
+  <div class="hp" aria-hidden="true"><label for="web">Laat dit leeg</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
+  <label class="chk"><input type="checkbox" id="ok"><span>Omroep Land van Cuijk mag mijn gegevens gebruiken voor deze quiz. Als ik win, mogen mijn naam en woonplaats bekend worden gemaakt. Na de trekking worden alle gegevens gewist.</span></label>
+  <p class="err" id="err" role="alert"></p>
+  <button class="go" id="go" type="submit">Antwoorden insturen</button>
+ </div>
+</section>
+</form>
+
+<style>
+#result{display:none;padding-top:36px}
+#result.on{display:block}
+.score{color:var(--lime);font-weight:700;font-size:clamp(30px,7vw,40px);line-height:1.2;margin:0 0 12px}
+.score .n{position:relative;display:inline-block;padding:0 6px}
+.score .n svg{position:absolute;left:-14px;top:-11px;overflow:visible}
+.score path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.share .pill{border:0;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.copied{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+#result.on+#quiz{margin-top:0}
+</style>
+<section class="col" id="result" aria-live="polite">
+  <p class="score" id="score"></p>
+  <p>Ingestuurd, bedankt voor het meedoen. Hieronder zie je wat goed was en waarom. <span id="bekend"></span></p>
+  <div class="share">
+    <a class="pill" id="wa" href="#" target="_blank" rel="noopener">Deel je score via WhatsApp</a>
+    <button class="pill" type="button" id="copy">Link naar de quiz kopiëren</button>
+  </div>
+  <p class="copied" id="copied"></p>
+</section>
+
+<style>
+.bar-b{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.bar-b .col{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--soft)}
+.bar-b a{background:var(--lime);color:var(--dark);font-weight:700;font-family:Montserrat,sans-serif;font-size:14px;text-decoration:none;border-radius:999px;padding:9px 16px}
+.bar-b.off{display:none}
+footer{max-width:1110px;margin:64px auto 0;padding:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+</style>
+<footer>Een quiz van de redactie van Omroep Land van Cuijk in Mill.</footer>
+<div class="bar-b" id="bar"><div class="col"><span id="count"></span><a href="#send">Naar insturen</a></div></div>
+
+<script>
+{
+/* Adres van de Apps Script-web-app (onder workflow@omroeplvc.nl) */
+const API='https://script.google.com/macros/s/AKfycbyinM3F47ggarOrB52tskL1oBFxolBGKN0ij9q2vZlqtVZE1aFqFb5JFYSsuuZ86fu_LQ/exec';
+
+const L='abcd';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const $=id=>document.getElementById(id);
+const playIcon='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5l11 6.5-11 6.5z"/></svg>';
+const muxPoster=src=>{const m=String(src).match(/stream\.mux\.com\/([A-Za-z0-9]+)/);return m?`https://image.mux.com/${m[1]}/thumbnail.jpg?width=960&time=2`:''};
+const media=m=>{if(!m)return'';
+ if(m.type==='img')return `<figure><img src="${esc(m.src)}" alt="" loading="lazy" width="960" height="540">${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`;
+ if(m.type==='video'){const p=muxPoster(m.src);return `<figure><button type="button" class="vid" data-src="${esc(m.src)}" aria-label="Speel het videofragment af">${p?`<img src="${esc(p)}" alt="">`:''}<span class="play"><span class="dot">${playIcon}</span>Fragment afspelen</span></button>${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`}
+ if(m.type==='audio')return `<figure><button type="button" class="aud" data-src="${esc(m.src)}"><span class="dot">${playIcon}</span><span>Fragment beluisteren</span><span class="bar"><i></i></span></button>${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`;
+ return''};
+
+let QUIZ=[],DATA=null;
+const form=$('form'),count=$('count');
+
+/* Een met de hand getekende cirkel: elke keer net iets anders */
+const loop=(w,h)=>{const cx=w/2+14,cy=h/2+11,rx=w/2+11,ry=h/2+9,a0=-2.1+(Math.random()-.5)*.5,sw=Math.PI*2*1.12,p1=Math.random()*6,p2=Math.random()*6,N=56;let d='';
+ for(let i=0;i<=N;i++){const t=i/N,a=a0+sw*t,k=1+.035*Math.sin(3*a+p1)+.025*Math.sin(5*a+p2)+.07*t;d+=(i?'L':'M')+(cx+rx*k*Math.cos(a)).toFixed(1)+' '+(cy+ry*k*Math.sin(a)*(1-.05*t)).toFixed(1)}
+ return d};
+const draw=(path,ms,delay=0)=>{const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
+ path.getBoundingClientRect();path.style.transition=`stroke-dashoffset ${ms}ms cubic-bezier(.4,.1,.3,1) ${delay}ms`;path.style.strokeDashoffset=0};
+const ns='http://www.w3.org/2000/svg';
+const circle=(el,cls,ms,delay)=>{el.querySelector('svg')?.remove();const w=el.offsetWidth,h=el.offsetHeight;
+ const s=document.createElementNS(ns,'svg');s.setAttribute('width',w+28);s.setAttribute('height',h+22);s.setAttribute('aria-hidden','true');
+ const p=document.createElementNS(ns,'path');p.setAttribute('d',loop(w,h));if(cls)p.setAttribute('class',cls);s.append(p);el.append(s);draw(p,ms,delay);return p};
+
+const answered=()=>QUIZ.filter(q=>form.querySelector(`input[name=${q.id}]:checked`)).length;
+const setCount=()=>{count.textContent=`${answered()} van ${QUIZ.length} ingevuld`};
+
+const render=d=>{DATA=d;QUIZ=d.vragen||[];
+ if(d.titel){$('titel').textContent=d.titel;document.title=d.titel+' | Omroep Land van Cuijk'}
+ if(d.intro)$('intro').textContent=d.intro;
+ $('rules').textContent=d.spelregels||'';
+ if(d.schiftingsvraag)$('schiftlabel').textContent='Schiftingsvraag: '+d.schiftingsvraag.charAt(0).toLowerCase()+d.schiftingsvraag.slice(1);
+ $('quiz').innerHTML=QUIZ.map((q,i)=>`
+<fieldset class="q" id="${q.id}">
+ <div class="qhead"><span class="num">${i+1}</span>${q.maand?`<span class="mnd">${esc(q.maand)}</span>`:''}<span class="grade"></span></div>
+ <legend>${rich(q.vraag)}</legend>
+ ${media(q.media)}
+ <div class="opts">${q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="${q.id}" value="${j}"><span class="ltr">${L[j]}</span><span class="txt">${esc(o)}</span></label>`).join('')}</div>
+ <p class="why"></p>
+</fieldset>`).join('');
+ setCount();
+ if(!d.open){
+  $('send').style.display='none';$('bar').classList.add('off');
+  $('quiz').insertAdjacentHTML('afterbegin','<p class="closed">De quiz is gesloten. Hieronder zie je de goede antwoorden.</p>');
+  QUIZ.forEach((q,i)=>grade({id:q.id,good:q.goed,ok:null,why:q.uitleg,link:q.link},i,true));
+ }};
+
+/* Video en audio laden pas bij een klik */
+form.addEventListener('click',e=>{const v=e.target.closest('.vid');
+ if(v&&!v.querySelector('video')){const vid=document.createElement('video');vid.src=v.dataset.src;vid.controls=true;vid.playsInline=true;vid.autoplay=true;
+  v.replaceChildren(vid);v.style.cursor='default';vid.play?.().catch(()=>{})}
+ const a=e.target.closest('.aud');
+ if(a){if(!a._au){a._au=new Audio(a.dataset.src);const bar=a.querySelector('.bar i');
+   a._au.ontimeupdate=()=>{bar.style.width=(100*a._au.currentTime/(a._au.duration||1))+'%'}}
+  a._au.paused?a._au.play().catch(()=>{}):a._au.pause()}});
+
+form.addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;
+ form.querySelectorAll(`input[name=${t.name}] ~ .txt svg`).forEach(s=>s.remove());
+ circle(t.parentNode.querySelector('.txt'),'loop',380,0);setCount()});
+
+/* Nakijken: rode vinkjes en kruisjes, markeerstift op het goede antwoord */
+const tick='M4 20 C 8 24, 11 28, 14 32 C 19 21, 26 11, 36 3',cross='M6 6 C 14 14, 22 23, 32 32 M32 5 C 23 14, 15 23, 5 33';
+const grade=(r,i,quiet)=>{const f=$(r.id);if(!f)return;const g=f.querySelector('.grade');const d=quiet?0:i*220;
+ if(r.ok!==null){g.innerHTML=`<svg width="40" height="40" viewBox="0 0 40 40" aria-label="${r.ok?'Goed':'Fout'}" role="img"><path d="${r.ok?tick:cross}" style="fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round"/></svg>`;draw(g.querySelector('path'),420,d)}
+ const o=f.querySelectorAll('.opt')[r.good];if(o)setTimeout(()=>o.classList.add('good'),d+250);
+ const ch=f.querySelector('input:checked');if(ch&&r.ok===false)setTimeout(()=>ch.closest('.opt').classList.add('bad'),d+250);
+ const w=f.querySelector('.why');w.innerHTML=`${esc(r.why)}${r.link?` <a href="${esc(r.link)}" target="_blank" rel="noopener">Lees het verhaal op omroeplvc.nl</a>`:''}`;setTimeout(()=>w.classList.add('on'),d+350);
+ f.classList.add('done');f.querySelectorAll('input').forEach(x=>x.disabled=true)};
+
+const err=$('err'),go=$('go');
+form.addEventListener('submit',async e=>{e.preventDefault();err.innerHTML='';
+ const open=QUIZ.map((q,i)=>form.querySelector(`input[name=${q.id}]:checked`)?null:`<a href="#${q.id}">${i+1}</a>`).filter(Boolean);
+ const v=id=>$(id).value.trim();
+ const msgs=[];
+ if(open.length)msgs.push(`${open.length>1?'Vraag '+open.slice(0,-1).join(', ')+' en '+open.at(-1)+' zijn':'Vraag '+open[0]+' is'} nog niet ingevuld.`);
+ if(!v('naam'))msgs.push('Vul je naam in.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail')))msgs.push('Vul een geldig e-mailadres in.');
+ if(!$('ok').checked)msgs.push('Zet een vinkje bij de toestemming om in te sturen.');
+ if(msgs.length){err.innerHTML=msgs.join('<br>');return}
+ const answers={};QUIZ.forEach(q=>answers[q.id]=+form.querySelector(`input[name=${q.id}]:checked`).value);
+ go.disabled=true;go.textContent='Bezig met insturen…';
+ try{
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({naam:v('naam'),mail:v('mail'),plaats:v('plaats'),schift:v('schift'),web:v('web'),ok:true,answers})}).then(x=>x.json());
+  if(!r.ok)throw r.fout||'';
+  $('send').style.display='none';$('bar').classList.add('off');
+  const res=$('result');res.classList.add('on');
+  $('score').innerHTML=`Je had <span class="n">${r.score}</span> van de ${r.total} goed`;
+  $('bekend').textContent=r.bekendmaking||'';
+  const url=location.href.split('#')[0];
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(`Ik had ${r.score} van de ${r.total} goed in de ${DATA.titel||'Nieuwsquiz'} van Omroep Land van Cuijk. Doe jij het beter? ${url}`);
+  $('quiz').before(res);res.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{circle(document.querySelector('.score .n'),'',500,0);r.res.forEach((x,i)=>grade(x,i))},450);
+ }catch(x){err.textContent=typeof x==='string'&&x?x:'Insturen lukte niet. Probeer het over een paar minuten opnieuw.';go.disabled=false;go.textContent='Antwoorden insturen'}});
+
+$('copy').addEventListener('click',async()=>{const c=$('copied'),url=location.href.split('#')[0];
+ try{await navigator.clipboard.writeText(url);c.textContent='Link gekopieerd.'}catch{c.textContent='Kopiëren lukte niet. De link is: '+url}});
+
+fetch(API).then(x=>x.json()).then(render).catch(()=>{$('quiz').innerHTML='<p class="closed">De vragen konden niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.</p>';$('bar').classList.add('off')});
+}
+
+</script>
+</body>
+</html>
