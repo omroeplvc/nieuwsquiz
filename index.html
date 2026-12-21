@@ -6,7 +6,7 @@
 <title>Nieuwsquiz 2026 | Omroep Land van Cuijk</title>
 <meta name="description" content="Hoe goed heb jij het nieuws uit het Land van Cuijk gevolgd? Doe mee met de Nieuwsquiz van Omroep Land van Cuijk.">
 <meta property="og:title" content="Nieuwsquiz 2026 | Omroep Land van Cuijk">
-<meta property="og:description" content="Twaalf vragen over het nieuws uit het Land van Cuijk, één voor elke maand. Doe mee en maak kans op een prijs.">
+<meta property="og:description" content="Twaalf vragen over het nieuws uit het Land van Cuijk, één voor elke maand. Hoe goed heb jij het nieuws gevolgd?">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,11 +116,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
   <h2>Insturen</h2>
   <p class="sub">Vul je gegevens in en stuur je antwoorden op. Daarna zie je meteen wat je goed had.</p>
   <div class="f"><label for="naam">Naam</label><input type="text" id="naam" autocomplete="name" required></div>
-  <div class="f"><label for="mail">E-mailadres</label><input type="email" id="mail" autocomplete="email" required><small>Alleen om je te laten weten dat je gewonnen hebt.</small></div>
   <div class="f"><label for="plaats">Woonplaats</label><input type="text" id="plaats" autocomplete="address-level2"></div>
-  <div class="f"><label for="schift" id="schiftlabel">Schiftingsvraag</label><input type="number" id="schift" inputmode="numeric" min="0"><small>Telt alleen mee als meerdere inzenders evenveel goed hebben.</small></div>
   <div class="hp" aria-hidden="true"><label for="web">Laat dit leeg</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
-  <label class="chk"><input type="checkbox" id="ok"><span>Omroep Land van Cuijk mag mijn gegevens gebruiken voor deze quiz. Als ik win, mogen mijn naam en woonplaats bekend worden gemaakt. Na de trekking worden alle gegevens gewist.</span></label>
+  <label class="chk"><input type="checkbox" id="ok"><span>Omroep Land van Cuijk mag mijn gegevens gebruiken voor deze quiz. Na afloop van de quiz worden alle gegevens gewist.</span></label>
   <p class="err" id="err" role="alert"></p>
   <button class="go" id="go" type="submit">Antwoorden insturen</button>
  </div>
@@ -141,7 +139,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 </style>
 <section class="col" id="result" aria-live="polite">
   <p class="score" id="score"></p>
-  <p>Ingestuurd, bedankt voor het meedoen. Hieronder zie je wat goed was en waarom. <span id="bekend"></span></p>
+  <p>Ingestuurd, bedankt voor het meedoen. Hieronder zie je wat goed was en waarom.</p>
   <div class="share">
     <a class="pill" id="wa" href="#" target="_blank" rel="noopener">Deel je score via WhatsApp</a>
     <button class="pill" type="button" id="copy">Link naar de quiz kopiëren</button>
@@ -197,7 +195,6 @@ const render=d=>{DATA=d;QUIZ=d.vragen||[];
  if(d.titel){$('titel').textContent=d.titel;document.title=d.titel+' | Omroep Land van Cuijk'}
  if(d.intro)$('intro').textContent=d.intro;
  $('rules').textContent=d.spelregels||'';
- if(d.schiftingsvraag)$('schiftlabel').textContent='Schiftingsvraag: '+d.schiftingsvraag.charAt(0).toLowerCase()+d.schiftingsvraag.slice(1);
  $('quiz').innerHTML=QUIZ.map((q,i)=>`
 <fieldset class="q" id="${q.id}">
  <div class="qhead"><span class="num">${i+1}</span>${q.maand?`<span class="mnd">${esc(q.maand)}</span>`:''}<span class="grade"></span></div>
@@ -242,18 +239,16 @@ form.addEventListener('submit',async e=>{e.preventDefault();err.innerHTML='';
  const msgs=[];
  if(open.length)msgs.push(`${open.length>1?'Vraag '+open.slice(0,-1).join(', ')+' en '+open.at(-1)+' zijn':'Vraag '+open[0]+' is'} nog niet ingevuld.`);
  if(!v('naam'))msgs.push('Vul je naam in.');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail')))msgs.push('Vul een geldig e-mailadres in.');
  if(!$('ok').checked)msgs.push('Zet een vinkje bij de toestemming om in te sturen.');
  if(msgs.length){err.innerHTML=msgs.join('<br>');return}
  const answers={};QUIZ.forEach(q=>answers[q.id]=+form.querySelector(`input[name=${q.id}]:checked`).value);
  go.disabled=true;go.textContent='Bezig met insturen…';
  try{
-  const r=await fetch(API,{method:'POST',body:JSON.stringify({naam:v('naam'),mail:v('mail'),plaats:v('plaats'),schift:v('schift'),web:v('web'),ok:true,answers})}).then(x=>x.json());
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({naam:v('naam'),plaats:v('plaats'),web:v('web'),ok:true,answers})}).then(x=>x.json());
   if(!r.ok)throw r.fout||'';
   $('send').style.display='none';$('bar').classList.add('off');
   const res=$('result');res.classList.add('on');
   $('score').innerHTML=`Je had <span class="n">${r.score}</span> van de ${r.total} goed`;
-  $('bekend').textContent=r.bekendmaking||'';
   const url=location.href.split('#')[0];
   $('wa').href='https://wa.me/?text='+encodeURIComponent(`Ik had ${r.score} van de ${r.total} goed in de ${DATA.titel||'Nieuwsquiz'} van Omroep Land van Cuijk. Doe jij het beter? ${url}`);
   $('quiz').before(res);res.scrollIntoView({behavior:'smooth',block:'start'});
