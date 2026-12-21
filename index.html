@@ -170,7 +170,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rich=s=>esc(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
 const $=id=>document.getElementById(id);
 const playIcon='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5l11 6.5-11 6.5z"/></svg>';
-const muxPoster=src=>{const m=String(src).match(/stream\.mux\.com\/([A-Za-z0-9]+)/);return m?`https://image.mux.com/${m[1]}/thumbnail.jpg?width=960&time=2`:''};
+const muxPoster=src=>{const m=String(src).match(/stream\.mux\.com\/([A-Za-z0-9]+)/);return m?`https://image.mux.com/${m[1]}/thumbnail.jpg?width=960&time=20`:''};
 const media=m=>{if(!m)return'';
  if(m.type==='img')return `<figure><img src="${esc(m.src)}" alt="" loading="lazy" width="960" height="540">${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`;
  if(m.type==='video'){const p=muxPoster(m.src);return `<figure><button type="button" class="vid" data-src="${esc(m.src)}" aria-label="Speel het videofragment af">${p?`<img src="${esc(p)}" alt="">`:''}<span class="play"><span class="dot">${playIcon}</span>Fragment afspelen</span></button>${m.cap?`<figcaption>${esc(m.cap)}</figcaption>`:''}</figure>`}
